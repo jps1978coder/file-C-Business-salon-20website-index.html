@@ -1,0 +1,17 @@
+body { font-family: 'Arial', sans-serif; margin:0; padding:0; background:#fff; color:#333; }
+header { background:#f8e1e7; text-align:center; padding:40px; position:sticky; top:0; z-index:1000; }
+header h1 { font-size:2.5em; color:#b76e79; }
+nav a { margin:0 15px; text-decoration:none; color:#333; }
+.cta { display:inline-block; margin-top:20px; padding:10px 20px; background:#b76e79; color:#fff; border-radius:5px; }
+section { padding:80px 20px; text-align:center; }
+.hero { background:#b76e79; color:#fff; padding:100px 20px; }
+.gallery .images img { width:250px; margin:10px; border-radius:10px; transition:transform 0.3s; }
+.gallery .images img:hover { transform:scale(1.05); }
+form { display:flex; flex-direction:column; max-width:400px; margin:auto; }
+form input, form select, form button { margin:10px 0; padding:10px; }
+form button { background:#b76e79; color:#fff; border:none; border-radius:5px; cursor:pointer; }
+footer { background:#f8e1e7; text-align:center; padding:20px; margin-top:40px; }
+
+/* Fade-in animation */
+.fade-in { opacity:0; transform:translateY(20px); transition:opacity 1s ease-out, transform 1s ease-out; }
+.fade-in.appear { opacity:1; transform:translateY(0); }

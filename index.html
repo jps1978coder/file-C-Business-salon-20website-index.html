@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleopatra Beauty Salon & Spa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Cleopatra Beauty Salon & Spa</h1>
+    <p>Redefining Beauty, One Style at a Time</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#booking" class="cta">Book Appointment</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero fade-in">
+    <h2>Luxury Salon Experience</h2>
+    <p>Hair • Skin • Makeup • Spa</p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="fade-in">
+    <h2>About Us</h2>
+    <p>At Cleopatra Beauty Salon & Spa, we believe beauty is about confidence. Our expert stylists and beauticians bring years of experience to help you look and feel your best.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="fade-in">
+    <h2>Our Services</h2>
+    <ul>
+      <li><strong>Hair Care:</strong> Cuts, Coloring, Keratin, Styling</li>
+      <li><strong>Skin Care:</strong> Facials, Peels, Treatments</li>
+      <li><strong>Makeup:</strong> Bridal, Party, Casual</li>
+      <li><strong>Spa:</strong> Massage, Manicure, Pedicure</li>
+    </ul>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="fade-in">
+    <h2>Gallery</h2>
+    <div class="images">
+      <img src="hair1.jpg" alt="Hair Styling">
+      <img src="makeup1.jpg" alt="Makeup">
+      <img src="spa1.jpg" alt="Spa Treatment">
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="fade-in">
+    <h2>Book an Appointment</h2>
+    <form>
+      <label>Name:</label><input type="text" required>
+      <label>Email:</label><input type="email" required>
+      <label>Service:</label>
+      <select>
+        <option>Hair Care</option>
+        <option>Skin Care</option>
+        <option>Makeup</option>
+        <option>Spa</option>
+      </select>
+      <label>Date:</label><input type="date" required>
+      <label>Time:</label><input type="time" required>
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="fade-in">
+    <h2>Contact Us</h2>
+    <p>📍 Address: Suite 707, The Elite Business Centre ,Al Barsha 1 ,Dubai, UAE</p>
+    <p>📞 Phone: +971 52 392 7159</p>
+    <p>📧 Email: cleopatrabarsha@yahoo.com</p>
+    <p>Follow us: Instagram | Facebook | TikTok</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Cleopatra Beauty Salon & Spa. All rights reserved.</p>
+  </footer>
+
+  <!-- Smooth Scroll & Animation Script -->
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('nav a, .cta').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Fade-in animation on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2 };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+</html>
